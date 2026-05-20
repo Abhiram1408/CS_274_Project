@@ -1,0 +1,33 @@
+# KGIF Last-FM defaults.
+# Values are taken directly from the KGIF paper (arXiv:2501.04161) when reported,
+# and clearly marked as approximations otherwise (see README.md).
+
+dataset: lastfm
+
+# Model / optimization (KGIF Last-FM defaults).
+embed_dim: 64
+lr: 0.0001
+batch_size: 1024
+kg_batch_size: 1024
+dropout: 0.1
+layers: [64, 32, 16, 8]
+propagation_depth: 4
+user_l2_reg: 0.00001
+item_l2_reg: 0.00001
+lambda_kg: 1.0        # Approximation: KGIF does not report a separate KG loss weight.
+top_k: 20
+early_stop_patience: 50
+optimizer: adam
+initializer: xavier
+
+# Training pipeline.
+use_mf_pretrain: true
+fusion_type: kgif_multiplicative
+share_fusion_weights: false
+seed: 2025
+deduplicate: true
+eval_every: 1
+epochs: 1000
+
+# Negative sampling.
+exclude_all_positives_for_neg: true
